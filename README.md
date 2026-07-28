@@ -30,11 +30,13 @@ Completed:
 - ✅ Health Check API (`/health`)
 - ✅ Initial database design completed
 - ✅ Product architecture planned
+- ✅ Flyway integrated
+- ✅ Database migration structure created
 
 In Progress:
 
-- Database schema
-- Flyway database migrations
+- User database schema design
+- Flyway migration implementation
 
 Upcoming:
 
@@ -57,6 +59,7 @@ Upcoming:
 | Maven | Dependency Management | Standard Java build and dependency management tool |
 | DBeaver | Database Client | Database inspection, SQL execution, schema visualization |
 | Git | Version Control | Source code management and collaboration |
+| Flyway | Database Versioning | Version-controlled database migrations and schema evolution |
 
 ---
 
@@ -64,7 +67,6 @@ Upcoming:
 
 The following technologies will be introduced as the product evolves.
 
-- Flyway
 - Spring Security
 - JWT Authentication
 - Redis
@@ -82,13 +84,20 @@ The following technologies will be introduced as the product evolves.
 snaplink/
 │
 ├── src/
+│   └── main/
+│       ├── java/
+│       └── resources/
+│           ├── application.properties
+│           └── db/
+│               └── migration/
 ├── docs/
 ├── README.md
 ├── pom.xml
 └── .gitignore
-```
 
+```
 ---
+
 
 # Documentation
 
@@ -124,6 +133,7 @@ This ensures the product remains maintainable, scalable, and easy to extend.
 
 - [x] Project Setup
 - [x] Database Planning
+- [x] Flyway Configuration
 - [ ] User Management
 - [ ] URL Shortening
 - [ ] Redirect Service
