@@ -77,24 +77,40 @@ The following technologies will be introduced as the product evolves.
 - GitHub Actions
 
 ---
-
 # Repository Structure
 
 ```text
+
 snaplink/
 │
 ├── src/
-│   └── main/
-│       ├── java/
-│       └── resources/
-│           ├── application.properties
-│           └── db/
-│               └── migration/
-├── docs/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/
+│   │   │       └── snaplink/
+│   │   │           ├── config/
+│   │   │           ├── controller/
+│   │   │           ├── dto/
+│   │   │           ├── entity/
+│   │   │           ├── exception/
+│   │   │           ├── repository/
+│   │   │           ├── service/
+│   │   │           ├── util/
+│   │   │           └── SnaplinkApplication.java
+│   │   │
+│   │   └── resources/
+│   │       ├── application.properties
+│   │       └── db/
+│   │           └── migration/
+│   │
+│   └── test/
+│
+├── Docs/
+│   └── API.md
+│
 ├── README.md
 ├── pom.xml
 └── .gitignore
-
 ```
 ---
 
@@ -147,3 +163,40 @@ This ensures the product remains maintainable, scalable, and easy to extend.
 ---
 
 > This repository is actively developed and updated as new features are implemented.
+ 
+---
+
+# API Design
+
+SnapLink follows RESTful API design principles. The APIs are designed around the core business operations of the product and are implemented incrementally.
+
+## Public APIs (MVP)
+
+| Method | Endpoint | Description | Authentication |
+|--------|----------|-------------|----------------|
+| POST | `/api/v1/urls` | Create a new shortened URL | ❌ No |
+| GET | `/{shortCode}` | Redirect to the original URL | ❌ No |
+
+## Protected APIs
+
+| Method | Endpoint | Description | Authentication |
+|--------|----------|-------------|----------------|
+| GET | `/api/v1/urls` | Get all URLs created by the logged-in user | ✅ Yes |
+| GET | `/api/v1/urls/{id}` | Get details of a specific URL | ✅ Yes |
+| PUT | `/api/v1/urls/{id}` | Update URL information | ✅ Yes |
+| DELETE | `/api/v1/urls/{id}` | Delete a shortened URL | ✅ Yes |
+| PUT | `/api/v1/urls/{id}/alias` | Update custom alias | ✅ Yes |
+| PUT | `/api/v1/urls/{id}/expiration` | Update expiration date | ✅ Yes |
+| GET | `/api/v1/urls/{id}/analytics` | View analytics for a URL | ✅ Yes |
+| GET | `/api/v1/urls/{id}/qrcode` | Generate QR code for a URL | ✅ Yes |
+
+## Authentication APIs
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/v1/auth/register` | Register a new user |
+| POST | `/api/v1/auth/login` | Authenticate user and issue JWT |
+| POST | `/api/v1/auth/refresh` | Refresh access token |
+| POST | `/api/v1/auth/logout` | Logout current user |
+
+> Authentication and protected APIs will be implemented after the core URL shortening functionality is completed.
